@@ -28,7 +28,7 @@ Helper functions (date formatting, HTML stripping, fallbacks, fetch with 429 han
 
 ## Reflection
 
-_TODO (your own words): what was easier and what was harder compared to the vanilla JS version._
+What was easier and what was harder compared to the vanilla JS version._
 
 Most of the state lives in `App.jsx`. The search box text (`query`), the term that was actually searched (`searchTerm`), the results, and the loading/error status are all kept there because more than one component needs them. `SearchForm` changes the query, `ResultsSummary` shows the term and the count, and `GalleryPage` decides what message or list to show. If that state lived inside `SearchForm`, the other components couldn't see it, so I lifted it up to the closest parent they all share. State that only one component cares about stays local. Each `ShowCard` keeps its own cast and loading status, and `ShowDetail` keeps the show and cast for the ID in the URL. That way one card failing to load its cast doesn't affect the rest of the page.
 
