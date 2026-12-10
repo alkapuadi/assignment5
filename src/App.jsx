@@ -5,24 +5,24 @@ import ShowDetail from './components/ShowDetail.jsx'
 import Footer from './components/Footer.jsx'
 import { fetchJson } from './utils.js'
 
-const DEFAULT_SEARCH = 'office'
-
 function App() {
-  // text currently typed in the input
-  const [query, setQuery] = useState(DEFAULT_SEARCH)
-  // the term that was actually submitted (drives the fetch)
-  const [searchTerm, setSearchTerm] = useState(DEFAULT_SEARCH)
+  // all the search state lives here so the form and the summary can both use it
+  const [query, setQuery] = useState('office') // what's typed in the box
+  const [searchTerm, setSearchTerm] = useState('office') // what was actually searched
   const [results, setResults] = useState([])
-  // 'loading' | 'success' | 'error' | 'empty'
-  const [status, setStatus] = useState('loading')
+  const [status, setStatus] = useState('loading') // loading, success, error, or empty
   const [error, setError] = useState('')
 
+  // runs on first load and every time a new search is submitted
   useEffect(() => {
-    if (!searchTerm) return
-    let ignore = false
+    if (!searchTerm) {
+      setResults([])
+      setStatus('empty')
+      return
+    }
 
+    let ignore = false // so an old request can't overwrite a newer one
     setStatus('loading')
-    setError('')
 
     fetchJson(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(searchTerm)}`)
       .then((data) => {
@@ -32,26 +32,12 @@ function App() {
       })
       .catch((err) => {
         if (ignore) return
-        setResults([])
         setError(err.message)
         setStatus('error')
       })
 
-    return () => {
-      ignore = true
-    }
+    return () => { ignore = true }
   }, [searchTerm])
-
-  function handleSearch() {
-    const trimmed = query.trim()
-    if (!trimmed) {
-      setSearchTerm('')
-      setResults([])
-      setStatus('empty')
-      return
-    }
-    setSearchTerm(trimmed)
-  }
 
   return (
     <div className="app">
@@ -62,7 +48,7 @@ function App() {
             <GalleryPage
               query={query}
               onQueryChange={setQuery}
-              onSearch={handleSearch}
+              onSearch={() => setSearchTerm(query.trim())}
               searchTerm={searchTerm}
               results={results}
               status={status}
