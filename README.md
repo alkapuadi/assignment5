@@ -28,11 +28,13 @@ Helper functions (date formatting, HTML stripping, fallbacks, fetch with 429 han
 
 ## Reflection
 
-_TODO: write 150–200 words: what was easier/harder than the vanilla JS version, and where state lives in the app and why._
+_TODO (your own words): what was easier and what was harder compared to the vanilla JS version._
+
+Most of the state lives in `App.jsx`. The search box text (`query`), the term that was actually searched (`searchTerm`), the results, and the loading/error status are all kept there because more than one component needs them. `SearchForm` changes the query, `ResultsSummary` shows the term and the count, and `GalleryPage` decides what message or list to show. If that state lived inside `SearchForm`, the other components couldn't see it, so I lifted it up to the closest parent they all share. State that only one component cares about stays local. Each `ShowCard` keeps its own cast and loading status, and `ShowDetail` keeps the show and cast for the ID in the URL. That way one card failing to load its cast doesn't affect the rest of the page.
 
 ## AI use
 
-_TODO: describe how you used an AI tool on this project._
+I used Claude (an AI assistant) in VS Code to simplify `App.jsx`. It removed the separate `handleSearch` function, moved the empty-search check into the `useEffect`, and shortened the comments. I read through the changes and tested the app to make sure searching, empty searches, and the detail pages still worked.
 
 ## Credits
 
